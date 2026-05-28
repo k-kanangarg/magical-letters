@@ -4,10 +4,10 @@ import fs from 'fs'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { key: string } }
+  { params }: { params: Promise<{ key: string }> }
 ) {
   try {
-    const { key } = params
+    const { key } = await params  // Await the params Promise
 
     // Get texture path from minecraft-textures package
     const texturePath = path.join(

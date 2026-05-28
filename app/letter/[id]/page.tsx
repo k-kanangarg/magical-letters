@@ -15,10 +15,19 @@ export default function LetterPage() {
 
   useEffect(() => {
     async function fetchLetter() {
+      // params is already a plain object with useParams
+      const id = params?.id as string
+      
+      if (!id) {
+        setError('No letter ID')
+        setLoading(false)
+        return
+      }
+
       const { data, error } = await supabase
         .from('letters')
         .select('*')
-        .eq('id', params.id)
+        .eq('id', id)
         .single()
 
       if (error) {
@@ -32,7 +41,7 @@ export default function LetterPage() {
     }
 
     fetchLetter()
-  }, [params.id])
+  }, [params?.id])
 
   if (loading) {
     return (
